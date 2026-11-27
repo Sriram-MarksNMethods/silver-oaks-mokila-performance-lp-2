@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Silver Oaks International School, Mokila | Admissions Open 2027-28</title>
+  <meta name="description" content="The 25-year legacy of Silver Oaks now continues in Mokila. IB PYP + IB MYP / CBSE. Admissions open for PP I to Grade 5. Download the fee structure and mini brochure.">
+  <link rel="icon" href="https://cdn.prod.website-files.com/68da2cddb010df995f887130/6926cf8b75893199581be613_Favicon.png">
+
+  <!-- Fonts: Barlow Condensed for headings, Barlow for text (free fonts close to the reference's Heading Now + DIN) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS v4 (browser build). It reads the classes in this file and creates the CSS. -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.3"></script>
+
+  <!-- Colours, fonts and the custom animations.
+       Each colour becomes a Tailwind class, e.g. --color-lake gives bg-lake, text-lake. -->
+  <style type="text/tailwindcss">
+    @theme {
+      --color-lake: #0069b4;      /* blue: menu tab, buttons, footer */
+      --color-night: #041c2d;     /* navy: dark sections and cards */
+      --color-meadow: #379631;    /* green: stat circles */
+      --color-cherry: #cc2436;    /* red: play buttons, stat circles */
+      --color-coral: #f05033;     /* orange-red: small accents */
+      --color-graphite: #303030;  /* grey heading text */
+      --color-fog: #eef3f7;       /* very light blue-grey panels */
+
+      --font-heading: "Barlow Condensed", "Arial Narrow", sans-serif;
+      --font-sans: "Barlow", Arial, sans-serif;
+
+      /* Strips that slide left forever (photo rows and the big words band) */
+      --animate-marquee: marquee 60s linear infinite;
+      --animate-marquee-slow: marquee 90s linear infinite;
+      @keyframes marquee {
+        to { transform: translateX(-50%); }
+      }
+      /* Stat circles bob gently up and down (on their own, not with the scroll) */
+      --animate-bob: bob 6s ease-in-out infinite;
+      @keyframes bob {
+        50% { transform: translateY(-12px); }
+      }
+    }
+
+    body {
+      @apply bg-white font-sans text-graphite antialiased;
+      overflow-x: clip;   /* nothing can ever push the page sideways on phones (and sticky still works) */
+    }
+    h1, h2, h3 {
+      @apply font-heading font-medium;
+    }
+
+    /* Wide screens: everything grows a little above 1440px, up to 125% at 2560px. */
+    html {
+      font-size: clamp(16px, calc(8px + 0.55vw), 20px);
+    }
+
+    /* Shared styles live in the "components" layer, so a class written on an element (e.g. a different
+       background on one button) always wins over them. */
+    @layer components {
+      /* Rounded button with a round arrow at the end (the reference's button) */
+      .btn {
+        @apply inline-flex items-center justify-between gap-3 rounded-full py-1.5 pr-1.5 pl-5 font-medium whitespace-nowrap transition-colors;
+      }
+      .btn-dot {
+        @apply flex h-7 w-7 shrink-0 items-center justify-center rounded-full;
+      }
+
+      /* Menu links: size follows the screen height so all of them always fit */
+      .menu-link {
+        @apply block border-b border-white/15 font-heading font-medium text-white transition-colors hover:text-coral;
+        font-size: clamp(1.3rem, 3.6dvh, 2.8rem);
+        padding-block: clamp(0.2rem, 0.8dvh, 0.7rem);
+      }
+
+      /* Form fields */
+      .field {
+        @apply mt-1.5 w-full rounded-md border border-graphite/20 bg-white px-4 py-3 text-base transition-colors placeholder:text-graphite/40 focus:border-lake focus:ring-2 focus:ring-lake/20 focus:outline-none;
+      }
+      .field-label {
+        @apply block text-sm font-medium;
+      }
+
+    }
+
+    /* Hide the default arrow of <details> so we can show our own "+" */
+    summary::-webkit-details-marker {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Arrow used inside the round button ends -->
+  <svg width="0" height="0" class="absolute" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5"/></symbol>
+  </svg>
+
+
+  <!-- ========== HEADER ==========
+       A thin blue line across the top with a curved blue tab in the middle that holds the menu button. -->
+  <header class="pointer-events-none fixed inset-x-0 top-0 z-40">
+    <div class="h-1 bg-lake"></div>
+    <button id="menu-open" type="button" class="pointer-events-auto absolute top-0 left-1/2 -translate-x-1/2 text-white" aria-label="Open menu" aria-controls="menu">
+      <svg class="h-12 w-56 text-lake md:h-14 md:w-72" viewBox="0 0 288 56" preserveAspectRatio="none" fill="currentColor"><path d="M0 0h288c-40 0-50 56-144 56S40 0 0 0z"/></svg>
+      <svg class="absolute top-3 left-1/2 h-6 w-8 -translate-x-1/2 md:top-3.5" viewBox="0 0 32 24" fill="none" stroke="white" stroke-width="1.5"><path d="M4 8h24M4 12h24M4 16h24"/></svg>
+    </button>
+  </header>
+
+  <!-- Logo (top left) and the two download buttons (top right). They scroll away with the page. -->
+  <div class="absolute inset-x-0 top-0 z-30 flex items-start justify-between px-5 pt-6 md:px-10">
+    <a href="#top" aria-label="Back to top">
+      <img decoding="async" src="images/logo.svg" alt="Silver Oaks International School, Mokila" class="h-14 w-auto md:h-20">
+    </a>
+    <div class="hidden gap-3 pt-3 lg:flex">
+      <button type="button" data-download="fees" class="btn bg-graphite/90 text-[15px] text-white hover:bg-night">
+        Download Fee Structure <span class="btn-dot bg-lake"><svg class="h-3.5 w-3.5"><use href="#arrow"/></svg></span>
+      </button>
+      <button type="button" data-download="brochure" class="btn bg-lake text-[15px] text-white hover:bg-night">
+        Download Mini Brochure <span class="btn-dot bg-white text-lake"><svg class="h-3.5 w-3.5"><use href="#arrow"/></svg></span>
+      </button>
+    </div>
+  </div>
+
+
+  <!-- ========== MENU (opens from the curved tab) ==========
+       A navy panel drops down from the top and covers the screen. -->
+  <div id="menu" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-label="Menu">
+    <nav id="menu-panel" class="absolute inset-0 flex h-dvh flex-col bg-night px-6 py-5 text-white md:px-12 md:py-8" aria-label="Page sections">
+      <div class="flex items-center justify-between">
+        <img src="images/logo-white.svg" alt="Silver Oaks International School, Mokila" class="h-[clamp(3rem,8dvh,4.5rem)] w-auto">
+        <button id="menu-close" type="button" class="btn bg-lake text-white hover:bg-coral" aria-label="Close menu">
+          Close <span class="btn-dot bg-white text-lake text-lg leading-none">×</span>
+        </button>
+      </div>
+
+      <div class="mx-auto my-auto grid w-full max-w-6xl gap-10 md:grid-cols-[3fr_2fr] md:items-end">
+        <ul class="border-t border-white/15">
+          <li data-menu-item><a href="#meet" class="menu-link">Meet Silver Oaks Mokila</a></li>
+          <li data-menu-item><a href="#walkthrough" class="menu-link">Campus Walkthrough</a></li>
+          <li data-menu-item><a href="#curriculum" class="menu-link">Curriculum</a></li>
+          <li data-menu-item><a href="#philosophy" class="menu-link">Our Learning Philosophy</a></li>
+          <li data-menu-item><a href="#commitment" class="menu-link">Our Commitment</a></li>
+          <li data-menu-item><a href="#facilities" class="menu-link">Campus Facilities</a></li>
+          <li data-menu-item><a href="#faq" class="menu-link">FAQs</a></li>
+          <li data-menu-item><a href="#contact" class="menu-link">Contact Us</a></li>
+        </ul>
+
+        <div data-menu-item>
+          <div class="grid gap-3">
+            <button type="button" data-download="fees" class="btn bg-white/10 text-white hover:bg-white/20">Download Fee Structure <span class="btn-dot bg-lake"><svg class="h-3.5 w-3.5"><use href="#arrow"/></svg></span></button>
+            <button type="button" data-download="brochure" class="btn bg-lake text-white hover:bg-coral">Download Mini Brochure <span class="btn-dot bg-white text-lake"><svg class="h-3.5 w-3.5"><use href="#arrow"/></svg></span></button>
+          </div>
+          <p class="mt-4 text-sm text-white/75">
+            Admissions: <a href="tel:9603855577" class="hover:text-white">9603855577</a> &amp; <a href="tel:9603955577" class="hover:text-white">9603955577</a><br>
+            <a href="mailto:admissions@mk.silveroaks.co.in" class="hover:text-white">admissions@mk.silveroaks.co.in</a>
+          </p>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+
+  <main id="top">
+
+    <!-- ========== 1. HERO ==========
+         A row of photos under the heading. As you scroll, the middle photo opens up to fill the screen,
+         the side photos slide away and a text box with the buttons appears (script part 5).
+         To switch this off, delete script part 5: the page then shows the opened photo straight away. -->
+    <section id="hero" class="relative h-[220svh]">
+      <div class="sticky top-0 h-[100svh] overflow-hidden">
+
+        <!-- Side photos (two on each side; hidden on phones to keep the hero clean) -->
+        <img decoding="async" data-side="-1" src="https://cdn.prod.website-files.com/68dbd46bf4e794234daa9570/68fa1bc096362993029846a7_Card%20-%20Facilities.webp" alt="" class="absolute bottom-0 left-[2%] hidden h-[42svh] w-[16vw] object-cover md:block">
+        <img decoding="async" data-side="-1" src="https://cdn.prod.website-files.com/68dbd46bf4e794234daa9570/68fa1bc671584b6d57438e32_Card%20-%20Facilities%20(1).webp" alt="" class="absolute bottom-0 left-[20%] hidden h-[42svh] w-[16vw] object-cover md:block">
+        <img decoding="async" data-side="1" src="https://cdn.prod.website-files.com/68dbd46bf4e794234daa9570/68fa1bf5e3f913223d01218c_Card%20-%20Facilities%20(5).webp" alt="" class="absolute right-[20%] bottom-0 hidden h-[42svh] w-[16vw] object-cover md:block">
+        <img decoding="async" data-side="1" src="https://cdn.prod.website-files.com/68dbd46bf4e794234daa9570/68fa1bccf32eb53e53dd7943_Card%20-%20Facilities%20(2).webp" alt="" class="absolute right-[2%] bottom-0 hidden h-[42svh] w-[16vw] object-cover md:block">
+
+        <!-- Middle photo: full screen underneath, cut down to a narrow window at the start (clip-path, script part 5) -->
+        <picture>
+          <source media="(max-width: 767px)" srcset="images/hero-mobile.webp">
+          <img decoding="async" id="hero-photo" src="images/hero-desktop.webp" alt="Silver Oaks Mokila campus"
+               class="absolute inset-0 h-full w-full object-cover">
+        </picture>
+
+        <!-- Heading: sits over the top of the middle photo -->
+        <div id="hero-heading" class="relative z-10 px-5 pt-[15svh] text-center md:pt-[16svh]">
+          <p class="text-xs font-semibold tracking-[0.12em] uppercase md:text-sm">ADMISSION ENQUIRIES OPEN: PP1 - Grade 5</p>
+          <h1 class="mt-3 text-[17vw] leading-[0.86] md:text-[8.5vw]">
+            <span class="block text-graphite">Silver Oaks</span>
+            <span class="block text-lake">Mokila Campus</span>
+          </h1>
+        </div>
+
+        <!-- Text box that appears once the photo is open -->
+        <div id="hero-box" class="invisible absolute inset-x-5 bottom-6 z-10 bg-night/80 p-6 text-white md:inset-x-auto md:top-24 md:right-10 md:bottom-auto md:max-w-md md:p-8">
+          <p class="text-2xl leading-snug md:text-[1.75rem]">25 years of legacy, now continues in Mokila!</p>
+          <div class="mt-6 grid gap-3 sm:flex sm:flex-wrap">
+            <button type="button" data-download="fees" class="btn bg-white/15 text-white hover:bg-night">
+              Download Fee Structure <span class="btn-dot bg-lake"><svg class="h-3.5 w-3.5"><use href="#arrow"/></svg></span>
+            </button>
+            <button type="button" data-download="brochure" class="btn bg-lake text-white hover:bg-night">
+              Download Mini Brochure <span class="btn-dot bg-white text-lake"><svg class="h-3.5 w-3.5"><use href="#arrow"/></svg></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========== 2. WELCOME TO SILVER OAKS MOKILA ==========
+         A row of photos slides on its own (not with the scroll); the navy text card sits in front of it. -->
+    <section id="meet" class="relative scroll-mt-16 overflow-hidden py-16 md:py-24">
+      <div class="group">
+        <ul class="photo-track flex w-max animate-marquee-slow items-start gap-6 will-change-transform group-hover:[animation-play-state:paused] motion-reduce:animate-none md:gap-8">
+          <li class="shrink-0"><img decoding="async" loading="lazy" src="https://cdn.prod.website-files.com/68dbd46bf4e794234daa9570/6abb557c04ea5f35729d372f_ib-card1.png" alt="" class="h-52 w-40 object-cover md:h-80 md:w-60"></li>
+          <li class="mt-14 shrink-0"><img decoding="async" loading="lazy" src="https://cdn.prod.website-files.com/68dbd46bf4e794234daa9570/68fa1bd3bb21f61d2d647475_Card%20-%20Facilities%20(3).webp" alt="" class="h-52 w-40 object-cover md:h-80 md:w-60"></li>
+          <li class="shrink-0"><img decoding="async" loading="lazy" src="https://cdn.prod.website-files.com/68dbd46bf4e794234daa9570/6abb558be48f3c140d272188_ib-card2.png" alt="" class="h-52 w-40 object-cover md:h-80 md:w-60"></li>
+          <li class="mt-8 shrink-0"><img decoding="async" loading="lazy" src="https://cdn.prod.website-files.com/68dbd46bf4e794234daa9570/68fa1bdcda5fde22757fc38b_Card%20-%20Facilities%20(4).webp" alt="" class="h-52 w-40 object-cover md:h-80 md:w-60"></li>
+          <li class="shrink-0"><img decoding="async" loading="lazy" src="https://cdn.prod.website-files.com/68dbd46bf4e794234daa9570/68fa1c1758736513b9db4931_Card%20-%20Facilities%20(6).webp" alt="" class="h-52 w-40 object-cover md:h-80 md:w-60"></li>
+          <li class="mt-14 shrink-0"><img decoding="async" loading="lazy" src="https://cdn.prod.website-files.com/68dbd46bf4e794234daa9570/6abb55987e7d53ce4c40b148_ib-card3.png" alt="" class="h-52 w-40 object-cover md:h-80 md:w-60"></li>
+          <li class="shrink-0"><img decoding="async" loading="lazy" src="https://cdn.prod.website-files.com/68dbd46bf4e794234daa9570/68fa1c54e4ee34955b67bdbb_Card%20-%20Facilities%20(7).webp" alt="" class="h-52 w-40 object-cover md:h-80 md:w-60"></li>
+          <li class="mt-8 shrink-0"><img decoding="async" loading="lazy" src="https://cdn.prod.website-files.com/68dbd46bf4e794234daa9570/68fa1bc096362993029846a7_Card%20-%20Facilities.webp" alt="" class="h-52 w-40 object-cover md:h-80 md:w-60"></li>
+        </ul>
+      </div>
+
+      <!-- Navy card in front, overlapping the photos -->
+      <div class="relative z-10 mx-5 -mt-20 max-w-2xl bg-night px-6 py-10 text-white md:mx-auto md:-mt-40 md:px-14 md:py-14 md:text-center">
+        <svg class="absolute top-4 right-4 h-7 w-7 text-white/40" viewBox="0 0 24 24" fill="currentColor"><path d="M10 7H6a2 2 0 0 0-2 2v4h4v4l3-4V9a2 2 0 0 0-1-2zm9 0h-4a2 2 0 0 0-2 2v4h4v4l3-4V9a2 2 0 0 0-1-2z"/></svg>
+        <h2 class="text-5xl leading-none md:text-6xl font-medium">Welcome to Silver Oaks Mokila</h2>
+        <div class="mt-6 space-y-4 text-lg leading-relaxed text-white/85">
+          <p>Built on a legacy of 25 years and five campuses, Silver Oaks is guided by a simple yet enduring philosophy: Character Before Competence. It is a belief that integrity, empathy and purpose matter just as much as achievement, and one that continues to shape every aspect of the learning experience.</p>
+          <p>Serving families across Hyderabad’s evolving landscape, Silver Oaks Mokila brings rigorous, values-led education closer to the community. From the early years through Grade 5, young learners will grow in thoughtfully designed spaces, guided by educators who nurture curiosity, encourage questioning and foster independence.</p>
+          <p class="font-semibold text-white">Here, character is not simply taught. It is lived, every day.</p>
+        </div>
+        <button type="button" data-download="brochure" class="btn mt-8 bg-lake text-white hover:bg-coral">Download Mini Brochure <span class="btn-dot bg-white text-lake"><svg class="h-3.5 w-3.5"><use href="#arrow"/></svg></span></button>
+      </div>
+    </section>
+
+
+    <!-- ========== 3. CAMPUS WALKTHROUGH (video) ==========
+         Navy band: the heading, then the video under it.
+         The YouTube player loads when the section comes into view (script part 4). -->
+    <section id="walkthrough" class="relative scroll-mt-16 overflow-hidden bg-night pt-14 pb-16 text-white md:pt-20 md:pb-24">
+      <h2 class="mx-auto max-w-[90rem] px-5 text-center text-5xl leading-none text-white md:px-10 md:text-8xl">Campus Walkthrough</h2>
+
+      <figure id="walkthrough-video" class="relative mx-auto mt-8 max-w-6xl px-5 md:mt-12 md:px-10">
+        <div id="video-box" class="relative aspect-video overflow-hidden bg-black">
+          <!-- Invisible layer over the playing video. It keeps page scrolling smooth (a YouTube player
+               would otherwise take the mouse wheel). Clicking it turns the sound on and lets clicks
+               reach the player; it comes back when the mouse leaves the video (script part 4). -->
+          <button id="video-shield" type="button" class="absolute inset-0 z-[5] hidden items-end justify-start p-4" aria-label="Turn on the video's sound">
+            <span id="video-sound-label" class="flex items-center gap-2 rounded-full bg-black/70 px-4 py-2 text-sm font-medium text-white">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+              Turn on sound
+            </span>
+          </button>
+          <!-- Poster: title bottom-left and a red round play button, like the reference's video cards -->
+          <button id="video-button" type="button" class="group absolute inset-0 h-full w-full text-left" aria-label="Play the SilverOaks International School Mokila campus walkthrough video">
+            <img decoding="async" loading="lazy" src="https://cdn.prod.website-files.com/68dbd46bf4e794234daa9570/6ab6024a1ed7d303023f7ba4_campus-cover.png" alt="" class="h-full w-full object-cover">
+            <span class="absolute inset-0 bg-gradient-to-t from-night/80 via-transparent to-transparent"></span>
+            <span class="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4 md:inset-x-8 md:bottom-8">
+              <span class="font-heading text-2xl md:text-4xl">Campus Walkthrough</span>
+              <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-cherry transition-transform duration-300 group-hover:scale-110 md:h-20 md:w-20">
+                <svg class="ml-1 h-6 w-6 md:h-8 md:w-8" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </span>
+          </button>
+        </div>
+      </figure>
+    </section>
+
+
+    <!-- ========== 4. CURRICULUM ==========
+         Intro text, then three tall photo columns (like the reference's Primary / Middle / High School tiles).
+         Hovering a column zooms its photo a little. -->
+    <section id="curriculum" class="scroll-mt-16 py-16 md:py-24">
+      <div class="mx-auto max-w-[90rem] px-5 md:px-10">
+        <div class="max-w-4xl">
+          <h2 class="text-5xl leading-none text-lake md:text-7xl">Education with Purpose</h2>
+          <p class="mt-4 font-heading text-xl font-medium text-graphite md:text-2xl">IB Primary Years Programme (IB PYP) <span class="mx-2 text-coral">|</span> CBSE Secondary Education</p>
+          <p class="mt-6 text-lg leading-relaxed">We stand at a historic inflection point. While AI can compute, create and replicate skills, it cannot replace moral courage, empathy, curiosity or human resilience. At Silver Oaks, education goes beyond creating test-takers. It is about nurturing well-rounded human beings.</p>
+          <p class="mt-4 text-lg leading-relaxed font-semibold">The Mokila campus offers IB PYP and CBSE pathways. Other IB programmes and CBSE grade-level offerings vary by campus.</p>
+        </div>
+      </div>
+
+      <!-- Phones: one programme fills the frame and slides to the next every 4 seconds (drag works too).
+           Tablets and up: three columns side by side. (script part 7b) -->
+      <div id="curriculum-viewport" class="mt-12 overflow-hidden md:mt-16" style="touch-action: pan-y">
+      <div id="curriculum-track" class="flex md:grid md:grid-cols-3">
+        <button type="button" data-download="brochure" class="group relative block h-[70svh] min-h-[26rem] w-full shrink-0 overflow-hidden text-left text-white select-none md:h-[80svh] md:w-auto">
+          <img decoding="async" loading="lazy" src="https://cdn.prod.website-files.com/68dbd46bf4e794234daa9570/6abb557c04ea5f35729d372f_ib-card1.png" alt="IB PYP students in class" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
+          <span class="absolute inset-0 bg-gradient-to-b from-night/70 via-night/10 to-night/80"></span>
+          <span class="absolute inset-x-6 top-8 text-center">
+            <span class="inline-block rounded-full bg-white/25 px-3 py-1 text-[11px] font-semibold tracking-[0.1em] uppercase">PP1 - Grade 5</span>
+            <span class="mt-3 block font-heading text-5xl font-medium">IB PYP</span>
+          </span>
+          <span class="absolute inset-x-6 bottom-8 flex flex-col items-center gap-4 text-center">
+            <span class="text-lg">Nurturing Curiosity Before the World Dulls It</span>
+            <span class="btn bg-lake text-white group-hover:bg-coral">Download Mini Brochure <span class="btn-dot bg-white text-lake"><svg class="h-3.5 w-3.5"><use href="#arrow"/></svg></span></span>
+          </span>
+        </button>
+        <button type="button" data-download="brochure" class="group relative block h-[70svh] min-h-[26rem] w-full shrink-0 overflow-hidden text-left text-white select-none md:h-[80svh] md:w-auto">
+          <img decoding="async" loading="lazy" src="https://cdn.prod.website-files.com/68dbd46bf4e794234daa9570/6abb558be48f3c140d272188_ib-card2.png" alt="IB MYP students working together" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
+          <span class="absolute inset-0 bg-gradient-to-b from-night/70 via-night/10 to-night/80"></span>
+          <span class="absolute inset-x-6 top-8 text-center">
+            <span class="inline-block rounded-full bg-white/25 px-3 py-1 text-[11px] font-semibold tracking-[0.1em] uppercase">Grade 6 - Grade 10 (For coming years)</span>
+            <span class="mt-3 block font-heading text-5xl font-medium">IB MYP / CBSE</span>
+          </span>
+          <span class="absolute inset-x-6 bottom-8 flex flex-col items-center gap-4 text-center">
+            <span class="text-lg">From Knowledge Consumption to Critical Reflection</span>
+            <span class="btn bg-lake text-white group-hover:bg-coral">Download Mini Brochure <span class="btn-dot bg-white text-lake"><svg class="h-3.5 w-3.5"><use href="#arrow"/></svg></span></span>
+          </span>
+        </button>
+        <button type="button" data-download="brochure" class="group relative block h-[70svh] min-h-[26rem] w-full shrink-0 overflow-hidden text-left text-white select-none md:h-[80svh] md:w-auto">
+          <img decoding="async" loading="lazy" src="https://cdn.prod.website-files.com/68dbd46bf4e794234daa9570/6abb55987e7d53ce4c40b148_ib-card3.png" alt="CBSE students on campus" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
+          <span class="absolute inset-0 bg-gradient-to-b from-night/70 via-night/10 to-night/80"></span>
+          <span class="absolute inset-x-6 top-8 text-center">
+            <span class="inline-block rounded-full bg-white/25 px-3 py-1 text-[11px] font-semibold tracking-[0.1em] uppercase">Grades 11 &amp; 12 (For Coming Years)</span>
+            <span class="mt-3 block font-heading text-5xl font-medium">IB DP / CBSE</span>
+          </span>
+          <span class="absolute inset-x-6 bottom-8 flex flex-col items-center gap-4 text-center">
+            <span class="text-lg">Building Purpose Alongside Ambition</span>
+            <span class="btn bg-lake text-white group-hover:bg-coral">Download Mini Brochure <span class="btn-dot bg-white text-lake"><svg class="h-3.5 w-3.5"><use href="#arrow"/></svg></span></span>
+          </span>
+        </button>
+      </div>
+      </div>
+
+      <!-- Carousel controls (phones only) -->
+      <div class="mt-5 flex items-center justify-between px-5 md:hidden">
+        <p id="curriculum-count" class="font-heading text-xl font-medium text-night" aria-live="polite">1 / 3</p>
+        <div class="flex gap-2">
+          <button id="curriculum-prev" type="button" class="flex h-11 w-11 items-center justify-center rounded-full bg-lake text-white active:bg-night" aria-label="Previous programme">
+            <svg class="h-4 w-4 rotate-180"><use href="#arrow"/></svg>
+          </button>
+          <button id="curriculum-next" type="button" class="flex h-11 w-11 items-center justify-center rounded-full bg-lake text-white active:bg-night" aria-label="Next programme">
+            <svg class="h-4 w-4"><use href="#arrow"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========== 5. OUR LEARNING PHILOSOPHY (Director's message) ==========
+         Light panel: the quote as a big condensed heading on the left, a round photo with a red quote badge on the right. -->
+    <section id="philosophy" class="scroll-mt-16 bg-fog py-16 md:py-24">
+      <div class="mx-auto grid max-w-[90rem] items-center gap-12 px-5 md:px-10 lg:grid-cols-[3fr_2fr] lg:gap-20">
+        <div>
+          <h2 class="text-4xl leading-[1.05] text-night md:text-6xl">&OpenCurlyDoubleQuote;Destiny of a country begins in its classrooms&rdquo; is the belief that guides Dr. Seetha Murty's approach to education at Silver Oaks International Schools.</h2>
+          <div class="mt-8 space-y-4 text-lg leading-relaxed">
+            <p>With master’s degrees in education and political science, along with academic programmes at Harvard and Stanford Universities and extensive International Baccalaureate (IB) training, she fondly describes herself as the Principal Learner at Silver Oaks.</p>
+            <p>She has been instrumental in introducing the International Baccalaureate Programme and championing research-based teaching and learning through cognitive approaches. She also trains school heads and teachers at international schools across the Asia-Pacific region.</p>
+            <p>Recognised by The Times of India among the state's top three leaders in the Lead India Contest, she draws inspiration from Mahatma Gandhi’s philosophy of personal responsibility and social transformation.</p>
+            <p class="font-semibold text-night">This philosophy continues to shape Silver Oaks as an ecosystem for inspired learning.</p>
+          </div>
+        </div>
+
+        <figure class="text-center">
+          <div class="relative mx-auto w-64 md:w-80 lg:w-full lg:max-w-md">
+            <div class="aspect-square overflow-hidden rounded-full bg-white">
+              <img decoding="async" loading="lazy" src="https://cdn.prod.website-files.com/68dbd46bf4e794234daa9570/6ab5087098c9c4472cdbb79f_leadership.png"
+                   alt="Dr. Seetha Murty, Director Education, SilverOaks International Schools" class="h-full w-full object-cover object-top">
+            </div>
+            <span class="absolute top-[6%] left-[6%] flex h-14 w-14 items-center justify-center rounded-full bg-cherry text-white md:h-16 md:w-16">
+              <svg class="h-7 w-7" viewBox="0 0 24 24" fill="currentColor"><path d="M10 7H6a2 2 0 0 0-2 2v4h4v4l3-4V9a2 2 0 0 0-1-2zm9 0h-4a2 2 0 0 0-2 2v4h4v4l3-4V9a2 2 0 0 0-1-2z"/></svg>
+            </span>
+          </div>
+          <figcaption class="mt-5">
+            <span class="block font-heading text-3xl text-night font-medium">Dr. Seetha Murty</span>
+            <span class="block text-sm">Director Education <br/> Silver Oaks International Schools <br/> Hyderabad | Visakhapatnam </span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+
+    <!-- ========== 6. A 25-YEAR COMMITMENT ==========
+         Navy band: heading and text on the left, the numbers in coloured circles on the right
+         (like the reference's "at a glance"). The circles bob gently on their own. -->
+    <section id="commitment" class="scroll-mt-16 overflow-hidden bg-night py-16 text-white md:py-24">
+      <div class="mx-auto grid max-w-[90rem] items-center gap-12 px-5 md:px-10 lg:grid-cols-[2fr_3fr]">
+        <div>
+          <h2 class="text-4xl leading-[1.05] md:text-6xl">A 25-YEAR COMMITMENT <br/> TO HUMAN-CENTRED LEARNING</h2>
+          <p class="mt-6 text-lg leading-relaxed text-white/85">For over two decades, we have stayed true to this belief, nurturing an ecosystem where academic excellence and human values grow together, beyond the race for ranks and passing trends.</p>
+          <button type="button" data-download="brochure" class="btn mt-8 bg-lake text-white hover:bg-coral">Download Mini Brochure <span class="btn-dot bg-white text-lake"><svg class="h-3.5 w-3.5"><use href="#arrow"/></svg></span></button>
+        </div>
+
+        <!-- The circles: phones show a simple 2-column grid; larger screens a loose cluster -->
+        <ul class="grid grid-cols-2 gap-4 sm:gap-6 lg:block lg:h-[36rem] lg:relative">
+          <li class="flex aspect-square flex-col items-center justify-center rounded-full bg-meadow p-4 text-center motion-safe:animate-bob lg:absolute lg:top-0 lg:left-[4%] lg:w-[17rem]">
+            <span class="font-heading text-4xl leading-none whitespace-nowrap sm:text-5xl md:text-7xl"><span data-count="25">25</span> Years</span>
+            <span class="mt-2 max-w-[12rem] text-[11px] leading-snug sm:text-xs md:text-sm">of deliberate, research-driven pedagogical heritage.</span>
+          </li>
+          <li class="flex aspect-square flex-col items-center justify-center rounded-full bg-cherry p-4 text-center motion-safe:animate-bob [animation-delay:-2s] lg:absolute lg:top-[6%] lg:right-[2%] lg:w-[15rem]">
+            <span class="font-heading text-4xl leading-none whitespace-nowrap sm:text-5xl md:text-7xl"><span data-count="7000">7,000</span>+</span>
+            <span class="mt-2 max-w-[11rem] text-[11px] leading-snug sm:text-xs md:text-sm">acorns discovering their purpose and voice daily.</span>
+          </li>
+          <li class="flex aspect-square flex-col items-center justify-center rounded-full bg-lake p-4 text-center motion-safe:animate-bob [animation-delay:-4s] lg:absolute lg:top-[38%] lg:left-[36%] lg:w-[16rem]">
+            <span class="font-heading text-4xl leading-none whitespace-nowrap sm:text-5xl md:text-7xl"><span data-count="12000">12,000</span>+</span>
+            <span class="mt-2 max-w-[12rem] text-[11px] leading-snug sm:text-xs md:text-sm">families walking beside us as partners in character-building.</span>
+          </li>
+          <li class="flex aspect-square flex-col items-center justify-center rounded-full bg-coral p-4 text-center motion-safe:animate-bob [animation-delay:-1s] lg:absolute lg:bottom-0 lg:left-0 lg:w-[14rem]">
+            <span class="font-heading text-4xl leading-none whitespace-nowrap sm:text-5xl md:text-7xl"><span data-count="4000">4,000</span>+</span>
+            <span class="mt-2 max-w-[10rem] text-[11px] leading-snug sm:text-xs md:text-sm">alumni carrying the Silver Oaks spirit into the world.</span>
+          </li>
+          <li class="col-span-2 mx-auto flex aspect-square w-1/2 flex-col items-center justify-center rounded-full bg-white p-4 text-center text-night motion-safe:animate-bob [animation-delay:-3s] lg:absolute lg:right-[6%] lg:bottom-[2%] lg:w-[14rem]">
+            <span class="font-heading text-4xl leading-none whitespace-nowrap sm:text-5xl md:text-7xl"><span data-count="500">500</span>+</span>
+            <span class="mt-2 max-w-[10rem] text-[11px] leading-snug sm:text-xs md:text-sm">educators shaping minds, nurturing values and inspiring possibilities.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- ========== 7. CAMPUS FACILITIES (moving strip) ==========
+         Photo cards with the name on the photo (like the reference's video cards), sliding on their own.
+         The cards are written once; the script copies them so the strip loops without a gap. Hovering pauses it. -->
+    <section id="facilities" class="scroll-mt-16 overflow-hidden py-16 md:py-24">
+      <div class="mx-auto max-w-[90rem] px-5 md:px-10">
+        <h2 class="text-5xl leading-none text-lake md:text-7xl">A Sneak Peek into Mokila Campus</h2>
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed">At Silver Oaks Mokila, every space on campus is thoughtfully designed to support growth, creativity, and exploration, designed from the ground up for unhurried, focused learning.</p>
+        <p class="mt-6 hidden text-sm font-semibold whitespace-nowrap text-night/70 md:block 2xl:text-base">BIOPHILIC ARCHITECTURE | INTEGRATED CURRICULUM | MODERN INFRATSTRUCTURE EXPANSIVE SPORTS ARENAS | ECO-CONSCIOUS CAMPUS | SHARED INSTITUTIONAL HERITAGE</p>
+      </div>
+
+      <div class="group mt-12 md:mt-14">
+        <ul class="facility-track flex w-max animate-marquee gap-5 will-change-transform group-hover:[animation-play-state:paused] motion-reduce:animate-none">
+          <li class="relative w-64 shrink-0 overflow-hidden md:w-80"><img decoding="async" src="https://cdn.prod.website-files.com/68dbd46bf4e794234daa9570/68fa1bc096362993029846a7_Card%20-%20Facilities.webp" alt="Students dancing" class="aspect-[4/5] w-full object-cover"><span class="absolute inset-0 bg-gradient-to-t from-night/85 via-transparent to-transparent"></span><p class="absolute inset-x-5 bottom-4 font-heading text-3xl text-white">Dance</p></li>
+          <li class="relative w-64 shrink-0 overflow-hidden md:w-80"><img decoding="async" src="https://cdn.prod.website-files.com/68dbd46bf4e794234daa9570/68fa1bc671584b6d57438e32_Card%20-%20Facilities%20(1).webp" alt="Student playing piano" class="aspect-[4/5] w-full object-cover"><span class="absolute inset-0 bg-gradient-to-t from-night/85 via-transparent to-transparent"></span><p class="absolute inset-x-5 bottom-4 font-heading text-3xl text-white">Music</p></li>
+          <li class="relative w-64 shrink-0 overflow-hidden md:w-80"><img decoding="async" src="https://cdn.prod.website-files.com/68dbd46bf4e794234daa9570/68fa1bccf32eb53e53dd7943_Card%20-%20Facilities%20(2).webp" alt="Students playing tennis" class="aspect-[4/5] w-full object-cover"><span class="absolute inset-0 bg-gradient-to-t from-night/85 via-transparent to-transparent"></span><p class="absolute inset-x-5 bottom-4 font-heading text-3xl text-white">Tennis</p></li>
+          <li class="relative w-64 shrink-0 overflow-hidden md:w-80"><img decoding="async" src="https://cdn.prod.website-files.com/68dbd46bf4e794234daa9570/68fa1bd3bb21f61d2d647475_Card%20-%20Facilities%20(3).webp" alt="Students playing basketball" class="aspect-[4/5] w-full object-cover"><span class="absolute inset-0 bg-gradient-to-t from-night/85 via-transparent to-transparent"></span><p class="absolute inset-x-5 bottom-4 font-heading text-3xl text-white">Basketball</p></li>
+          <li class="relative w-64 shrink-0 overflow-hidden md:w-80"><img decoding="async" src="https://cdn.prod.website-files.com/68dbd46bf4e794234daa9570/68fa1bdcda5fde22757fc38b_Card%20-%20Facilities%20(4).webp" alt="School PP playing area" class="aspect-[4/5] w-full object-cover"><span class="absolute inset-0 bg-gradient-to-t from-night/85 via-transparent to-transparent"></span><p class="absolute inset-x-5 bottom-4 font-heading text-3xl text-white">PP Playing Area</p></li>
+          <li class="relative w-64 shrink-0 overflow-hidden md:w-80"><img decoding="async" src="https://cdn.prod.website-files.com/68dbd46bf4e794234daa9570/68fa1bf5e3f913223d01218c_Card%20-%20Facilities%20(5).webp" alt="Students skating" class="aspect-[4/5] w-full object-cover"><span class="absolute inset-0 bg-gradient-to-t from-night/85 via-transparent to-transparent"></span><p class="absolute inset-x-5 bottom-4 font-heading text-3xl text-white">Skating</p></li>
+          <li class="relative w-64 shrink-0 overflow-hidden md:w-80"><img decoding="async" src="https://cdn.prod.website-files.com/68dbd46bf4e794234daa9570/68fa1c1758736513b9db4931_Card%20-%20Facilities%20(6).webp" alt="Students swimming" class="aspect-[4/5] w-full object-cover"><span class="absolute inset-0 bg-gradient-to-t from-night/85 via-transparent to-transparent"></span><p class="absolute inset-x-5 bottom-4 font-heading text-3xl text-white">Swimming</p></li>
+          <li class="relative w-64 shrink-0 overflow-hidden md:w-80"><img decoding="async" src="https://cdn.prod.website-files.com/68dbd46bf4e794234daa9570/68fa1c54e4ee34955b67bdbb_Card%20-%20Facilities%20(7).webp" alt="Students doing co and extra curricular activities" class="aspect-[4/5] w-full object-cover"><span class="absolute inset-0 bg-gradient-to-t from-night/85 via-transparent to-transparent"></span><p class="absolute inset-x-5 bottom-4 font-heading text-3xl leading-none text-white">Co &amp; Extra Curricular Activities</p></li>
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- ========== 8. FAQ ==========
+         The built-in <details> tag opens and closes each answer; the blue "+" turns into "×". -->
+    <section id="faq" class="scroll-mt-16 bg-fog py-16 md:py-24">
+      <div class="mx-auto grid max-w-[90rem] gap-10 px-5 md:px-10 lg:grid-cols-[1fr_2fr] lg:gap-20">
+        <h2 class="text-6xl leading-none text-lake md:text-8xl">FAQs</h2>
+
+        <div class="border-t border-night/15">
+          <details class="group border-b border-night/15 py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 font-heading text-xl leading-snug font-medium text-night md:text-2xl">1. What is Silver Oaks Mokila?<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-lake text-xl text-white transition-transform duration-300 group-open:rotate-45">+</span></summary>
+            <p class="mt-4 leading-relaxed">Silver Oaks Mokila is the newest campus of Silver Oaks International School in Hyderabad, bringing 25 years of educational experience and the philosophy of Character Before Competence to the Mokila community.</p>
+          </details>
+          <details class="group border-b border-night/15 py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 font-heading text-xl leading-snug font-medium text-night md:text-2xl">2. When will Silver Oaks Mokila open?<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-lake text-xl text-white transition-transform duration-300 group-open:rotate-45">+</span></summary>
+            <p class="mt-4 leading-relaxed">Silver Oaks Mokila is scheduled to open in June 2027 for the 2027–28 academic year.</p>
+          </details>
+          <details class="group border-b border-night/15 py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 font-heading text-xl leading-snug font-medium text-night md:text-2xl">3. Which grades will be offered at Silver Oaks Mokila?<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-lake text-xl text-white transition-transform duration-300 group-open:rotate-45">+</span></summary>
+            <p class="mt-4 leading-relaxed">The campus will initially welcome students from PP1 to Grade 5, catering to children in their formative and primary learning years.</p>
+          </details>
+          <details class="group border-b border-night/15 py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 font-heading text-xl leading-snug font-medium text-night md:text-2xl">4. Where is Silver Oaks Mokila located?<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-lake text-xl text-white transition-transform duration-300 group-open:rotate-45">+</span></summary>
+            <p class="mt-4 leading-relaxed">Silver Oaks Mokila is located in Mokila, Hyderabad, making quality, values-led education accessible to families in and around the rapidly developing neighbourhood.</p>
+          </details>
+          <details class="group border-b border-night/15 py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 font-heading text-xl leading-snug font-medium text-night md:text-2xl">5. What curriculum will Silver Oaks Mokila follow?<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-lake text-xl text-white transition-transform duration-300 group-open:rotate-45">+</span></summary>
+            <p class="mt-4 leading-relaxed">Silver Oaks Mokila's academic offering includes the IB Primary Years Programme (PYP), with the school's campus listing also featuring IB MYP and CBSE. The admissions team can help parents understand the programme availability for each grade.</p>
+          </details>
+          <details class="group border-b border-night/15 py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 font-heading text-xl leading-snug font-medium text-night md:text-2xl">6. What makes the Silver Oaks approach to education different?<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-lake text-xl text-white transition-transform duration-300 group-open:rotate-45">+</span></summary>
+            <p class="mt-4 leading-relaxed">At Silver Oaks, education goes beyond academic achievement. Guided by the philosophy of Character Before Competence, the school focuses on developing integrity, empathy, curiosity, responsibility and independent thinking alongside academic capabilities.</p>
+          </details>
+          <details class="group border-b border-night/15 py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 font-heading text-xl leading-snug font-medium text-night md:text-2xl">7. How does Silver Oaks encourage learning beyond textbooks?<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-lake text-xl text-white transition-transform duration-300 group-open:rotate-45">+</span></summary>
+            <p class="mt-4 leading-relaxed">Through inquiry-based learning, experiential activities, collaborative projects and real-world connections, children are encouraged to ask questions, explore ideas, make discoveries and apply their learning meaningfully.</p>
+          </details>
+          <details class="group border-b border-night/15 py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 font-heading text-xl leading-snug font-medium text-night md:text-2xl">8. How does Silver Oaks nurture a child's overall development?<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-lake text-xl text-white transition-transform duration-300 group-open:rotate-45">+</span></summary>
+            <p class="mt-4 leading-relaxed">Silver Oaks follows an inside-out approach to education, nurturing intellectual, emotional, social and physical development. The emphasis is on helping children grow into confident learners, empathetic individuals and responsible members of society.</p>
+          </details>
+          <details class="group border-b border-night/15 py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 font-heading text-xl leading-snug font-medium text-night md:text-2xl">9. Are admissions open for Silver Oaks Mokila?<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-lake text-xl text-white transition-transform duration-300 group-open:rotate-45">+</span></summary>
+            <p class="mt-4 leading-relaxed">Yes. Enquiries are open for the 2027–28 academic year. Parents can register their interest through the official Silver Oaks website.</p>
+          </details>
+          <details class="group border-b border-night/15 py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 font-heading text-xl leading-snug font-medium text-night md:text-2xl">10. How can I apply for admission to Silver Oaks Mokila?<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-lake text-xl text-white transition-transform duration-300 group-open:rotate-45">+</span></summary>
+            <p class="mt-4 leading-relaxed">Parents can begin by filling out the online enquiry form on the Silver Oaks website. The admissions team will guide them through the subsequent steps, including the application process and campus visit.</p>
+          </details>
+          <details class="group border-b border-night/15 py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 font-heading text-xl leading-snug font-medium text-night md:text-2xl">11. Can parents visit the Mokila campus before applying?<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-lake text-xl text-white transition-transform duration-300 group-open:rotate-45">+</span></summary>
+            <p class="mt-4 leading-relaxed">Yes. Parents can connect with the admissions team to enquire about campus visits and understand the school's learning philosophy, curriculum and environment.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========== 9. DOWNLOADS ==========
+         A band of big sliding words (like the reference's "Admissions • Support us • Work for us"),
+         then the two covers. Every word in the band is a button. -->
+    <section id="downloads" class="scroll-mt-16 overflow-hidden bg-night py-16 text-white md:py-24">
+      <h2 class="sr-only">Download Now</h2>
+      <div class="group">
+        <ul class="word-track flex w-max animate-marquee-slow items-center gap-10 will-change-transform group-hover:[animation-play-state:paused] motion-reduce:animate-none md:gap-16">
+          <li class="shrink-0"><button type="button" data-download="fees" class="flex items-center gap-10 font-heading text-6xl font-medium transition-colors hover:text-coral md:gap-16 md:text-8xl"><svg class="h-8 w-8 text-meadow md:h-10 md:w-10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 9.5 9.5 2 12l7.5 2.5L12 22l2.5-7.5L22 12l-7.5-2.5z"/></svg>Download Fee Structure</button></li>
+          <li class="shrink-0"><button type="button" data-download="brochure" class="flex items-center gap-10 font-heading text-6xl font-medium transition-colors hover:text-coral md:gap-16 md:text-8xl"><svg class="h-8 w-8 text-cherry md:h-10 md:w-10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 9.5 9.5 2 12l7.5 2.5L12 22l2.5-7.5L22 12l-7.5-2.5z"/></svg>Download Mini Brochure</button></li>
+          <li class="shrink-0"><span class="flex items-center gap-10 font-heading text-6xl font-medium text-lake md:gap-16 md:text-8xl"><svg class="h-8 w-8 text-coral md:h-10 md:w-10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 9.5 9.5 2 12l7.5 2.5L12 22l2.5-7.5L22 12l-7.5-2.5z"/></svg>Download Now</span></li>
+        </ul>
+      </div>
+
+      <div class="mx-auto mt-14 grid max-w-5xl grid-cols-2 gap-4 px-5 md:mt-16 md:gap-10 md:px-10">
+        <button type="button" data-download="brochure" class="group flex flex-col text-left">
+          <span class="block overflow-hidden bg-white p-2 md:p-4">
+            <img decoding="async" loading="lazy" src="images/brochure-cover.jpg" alt="Mini brochure cover: The Human Project, Silver Oaks International School Mokila" class="aspect-[3/4] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]">
+          </span>
+          <span class="mt-4 block font-heading text-2xl md:text-4xl">Mini Brochure</span>
+          <span class="mt-1 mb-4 block text-sm text-white/70">Silver Oaks Mokila · PDF, 6 pages</span>
+          <span class="btn mt-auto self-start bg-lake text-sm text-white group-hover:bg-coral max-sm:w-full max-sm:pl-3 max-sm:text-[12px] max-sm:leading-tight max-sm:whitespace-normal">Download Mini Brochure <span class="btn-dot bg-white text-lake"><svg class="h-3.5 w-3.5"><use href="#arrow"/></svg></span></span>
+        </button>
+        <button type="button" data-download="fees" class="group flex flex-col text-left">
+          <span class="block overflow-hidden bg-white p-2 md:p-4">
+            <img decoding="async" loading="lazy" src="images/fee-structure-cover.jpg" alt="Fee structure cover: Nurturing Humans for 25 Years" class="aspect-[3/4] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]">
+          </span>
+          <span class="mt-4 block font-heading text-2xl md:text-4xl">Fee Structure</span>
+          <span class="mt-1 mb-4 block text-sm text-white/70">Academic year 2027 - 2028 · PDF, 2 pages</span>
+          <span class="btn mt-auto self-start bg-white/15 text-sm text-white group-hover:bg-coral max-sm:w-full max-sm:pl-3 max-sm:text-[12px] max-sm:leading-tight max-sm:whitespace-normal">Download Fee Structure <span class="btn-dot bg-lake"><svg class="h-3.5 w-3.5"><use href="#arrow"/></svg></span></span>
+        </button>
+      </div>
+    </section>
+
+
+    <!-- ========== 10. CONTACT US ==========
+         The form in a white card on the left; the map and the details on the right. -->
+    <section id="contact" class="scroll-mt-16 bg-fog py-16 md:py-24">
+      <div class="mx-auto grid max-w-[90rem] gap-12 px-5 md:px-10 lg:grid-cols-[3fr_2fr] lg:gap-16">
+
+        <!-- THE details form. This is the only form on the page. -->
+        <div id="lead-home">
+          <h2 class="text-6xl leading-none text-lake md:text-8xl">Contact Us</h2>
+          <p class="mt-4 text-lg">Fill in your details, we’ll reach out to you within 24 hours.</p>
+
+          <div id="lead-box" class="mt-8 bg-white p-6 shadow-sm md:p-8">
+            <form id="lead-form" class="grid grid-cols-1 gap-x-5 gap-y-5 sm:grid-cols-2">
+              <div>
+                <label for="lead-parent" class="field-label">Parent Name *</label>
+                <input id="lead-parent" name="mx_Parent_Name" type="text" maxlength="50" required autocomplete="name" placeholder="Full name" class="field">
+              </div>
+              <div>
+                <label for="lead-student" class="field-label">Student Name *</label>
+                <input id="lead-student" name="FirstName" type="text" maxlength="100" required autocomplete="off" placeholder="Full name" class="field">
+              </div>
+              <div>
+                <label for="lead-email" class="field-label">Email *</label>
+                <input id="lead-email" name="EmailAddress" type="email" maxlength="100" required autocomplete="email" placeholder="you@email.com" class="field">
+              </div>
+              <div>
+                <label for="lead-phone" class="field-label">Phone Number *</label>
+                <!-- pattern = 10 digits starting with 6, 7, 8 or 9 (Indian mobile) -->
+                <input id="lead-phone" name="Phone" type="tel" maxlength="10" required autocomplete="tel-national" placeholder="10-digit mobile"
+                       inputmode="numeric" pattern="[6-9][0-9]{9}" title="Enter a 10-digit mobile number" class="field">
+              </div>
+              <div>
+                <label for="lead-dob" class="field-label">Date of Birth (Student) *</label>
+                <!-- type="date" sends the value as YYYY-MM-DD, the format the CRM expects -->
+                <input id="lead-dob" name="mx_Date_of_Birth" type="date" required class="field">
+              </div>
+              <div>
+                <label for="lead-year" class="field-label">Academic Year *</label>
+                <!-- Mokila takes admissions for 2027-2028 only (same as silveroaks.co.in/enquiry-form) -->
+                <select id="lead-year" name="mx_Academic_Year" required class="field">
+                  <option value="2027-2028">2027-2028</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label for="lead-grade" class="field-label">Grade *</label>
+                <!-- The values (PP1, Grade1 …) are the ones the CRM uses for Mokila -->
+                <select id="lead-grade" name="mx_Class" required class="field">
+                  <option value="">Select Grade</option>
+                  <option value="PP1">PP 1</option>
+                  <option value="PP2">PP 2</option>
+                  <option value="Grade1">Grade 1</option>
+                  <option value="Grade2">Grade 2</option>
+                  <option value="Grade3">Grade 3</option>
+                  <option value="Grade4">Grade 4</option>
+                  <option value="Grade5">Grade 5</option>
+                </select>
+              </div>
+
+              <!-- Which PDF they want. The buttons on the page pick this for the visitor. Not sent to the CRM. -->
+              <fieldset class="sm:col-span-2">
+                <legend class="field-label">I’m interested in *</legend>
+                <div class="mt-2 grid gap-3 min-[360px]:grid-cols-2">
+                  <label class="flex cursor-pointer items-center gap-3 rounded-full border border-graphite/20 px-4 py-2.5 text-sm font-medium transition-colors hover:border-graphite/40 has-checked:border-lake has-checked:bg-lake has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-lake/40">
+                    <input type="radio" name="download" value="fees" class="peer sr-only" checked>
+                    <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-graphite/30 text-transparent transition-colors peer-checked:border-white peer-checked:bg-white peer-checked:text-lake">
+                      <svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.5l2.2 2.2L9.5 3.8"/></svg>
+                    </span>
+                    Fee Structure
+                  </label>
+                  <label class="flex cursor-pointer items-center gap-3 rounded-full border border-graphite/20 px-4 py-2.5 text-sm font-medium transition-colors hover:border-graphite/40 has-checked:border-lake has-checked:bg-lake has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-lake/40">
+                    <input type="radio" name="download" value="brochure" class="peer sr-only">
+                    <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-graphite/30 text-transparent transition-colors peer-checked:border-white peer-checked:bg-white peer-checked:text-lake">
+                      <svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.5l2.2 2.2L9.5 3.8"/></svg>
+                    </span>
+                    Mini Brochure
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- Consent: must be ticked before the form can be sent -->
+              <label class="flex cursor-pointer items-start gap-3 text-sm leading-relaxed sm:col-span-2">
+                <input id="lead-consent" type="checkbox" required class="mt-0.5 h-5 w-5 shrink-0 accent-lake">
+                <span>I agree to be contacted by Silver Oaks International School by phone, SMS, WhatsApp or email about admissions, and I accept the <a href="privacy-policy.html" target="_blank" class="font-medium text-lake underline underline-offset-2">Privacy Policy</a>. *</span>
+              </label>
+
+              <button id="lead-submit" type="submit" class="flex w-full items-center justify-center gap-3 rounded-full bg-lake py-4 font-semibold text-white transition-colors hover:bg-night sm:col-span-2">
+                Submit
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Map, address, hours and phone numbers -->
+        <div class="space-y-10 lg:pt-32">
+          <!-- The map ignores the mouse (pointer-events-none): a map inside the page would otherwise take the
+               mouse wheel and make the page scroll jump. Clicking anywhere on it opens Google Maps instead. -->
+          <div class="relative h-72 w-full overflow-hidden bg-white">
+            <iframe src="https://maps.google.com/maps?q=Silver+Oaks+International+School+Mokila+Campus,+Mokila,+Shankarpally,+Telangana+501203&z=15&output=embed"
+                    title="Map of Silver Oaks Mokila Campus" class="pointer-events-none absolute inset-0 h-full w-full border-0" tabindex="-1"
+                    loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <!-- Invisible link over the whole map: tapping/clicking opens Google Maps -->
+            <a href="https://www.google.com/maps/search/?api=1&query=Silver+Oaks+International+School+Mokila+Campus" target="_blank" rel="noopener"
+               class="absolute inset-0" aria-label="Open the Silver Oaks Mokila campus in Google Maps"></a>
+          </div>
+          <div class="grid gap-8 sm:grid-cols-2">
+            <div>
+              <h3 class="text-3xl text-night">Address</h3>
+              <p class="mt-2 text-sm leading-relaxed">Silver Oaks International School - Mokila Campus, Sy No. 53, Mokila Shankarpally, Hyderabad, Telangana 501203</p>
+              <a href="https://www.google.com/maps/search/?api=1&query=Silver+Oaks+International+School+Mokila+Campus" target="_blank" rel="noopener"
+                 class="btn mt-3 bg-white text-sm text-night hover:bg-lake hover:text-white">Get Directions <span class="btn-dot bg-lake text-white"><svg class="h-3.5 w-3.5"><use href="#arrow"/></svg></span></a>
+            </div>
+            <div>
+              <h3 class="text-3xl text-night">Hours of Operation</h3>
+              <p class="mt-2 text-sm leading-relaxed">Mon - Fri: 8:00 AM - 3:00 PM<br>Sat (1st, 3rd &amp; 5th weeks): Office &amp; Senior School only<br>Sun: We are closed</p>
+            </div>
+            <div class="sm:col-span-2">
+              <h3 class="text-3xl text-night">Contact Number</h3>
+              <p class="mt-2 text-sm leading-relaxed">
+                Admissions - <a href="tel:9603855577" class="hover:text-lake">9603855577</a> &amp; <a href="tel:9603955577" class="hover:text-lake">9603955577</a><br>
+                Front Office - <a href="tel:9603155577" class="hover:text-lake">9603155577</a><br>
+                <span class="whitespace-nowrap max-md:text-[clamp(0.7rem,3.4vw,0.875rem)]">Admissions Email - <a href="mailto:admissions@mk.silveroaks.co.in" class="hover:text-lake">admissions@mk.silveroaks.co.in</a></span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ========== FOOTER ==========
+       Blue, like the reference's footer. -->
+  <footer class="bg-lake pt-16 pb-24 text-white md:pb-0">
+    <div class="mx-auto grid max-w-[90rem] gap-12 px-5 md:grid-cols-[2fr_1fr_1fr] md:px-10">
+      <div>
+        <img decoding="async" src="images/logo-white.svg" alt="Silver Oaks International School, Mokila" class="h-24 w-auto md:h-28">
+        <p class="mt-6 max-w-sm text-sm leading-relaxed text-white/80">Silver Oaks International School - Mokila Campus, Sy No. 53, Mokila Shankarpally, Hyderabad, Telangana 501203</p>
+        <div class="mt-6 flex gap-3">
+          <a href="https://www.facebook.com/SilverOaksMokila/" target="_blank" rel="noopener" aria-label="Facebook" class="flex h-9 w-9 items-center justify-center rounded-full bg-white text-lake transition-colors hover:bg-night hover:text-white">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/silveroaksmokila/" target="_blank" rel="noopener" aria-label="Instagram" class="flex h-9 w-9 items-center justify-center rounded-full bg-white text-lake transition-colors hover:bg-night hover:text-white">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@silveroaksinternationalschools" target="_blank" rel="noopener" aria-label="YouTube" class="flex h-9 w-9 items-center justify-center rounded-full bg-white text-lake transition-colors hover:bg-night hover:text-white">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.5a3 3 0 0 0-2.1-2.1C19 5 12 5 12 5s-7 0-8.9.4A3 3 0 0 0 1 7.5 31 31 0 0 0 .6 12 31 31 0 0 0 1 16.5a3 3 0 0 0 2.1 2.1C5 19 12 19 12 19s7 0 8.9-.4a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.5 31 31 0 0 0-.4-4.5zM9.8 15V9l5.2 3z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/school/silver-oaks-international-schools/" target="_blank" rel="noopener" aria-label="LinkedIn" class="flex h-9 w-9 items-center justify-center rounded-full bg-white text-lake transition-colors hover:bg-night hover:text-white">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <p class="font-heading text-2xl font-medium">Our Campuses</p>
+        <ul class="mt-4 space-y-2 text-sm text-white/80">
+          <li><a href="https://www.silveroaks.co.in/campus/bachupally-hyderabad" class="hover:text-white">Bachupally</a></li>
+          <li><a href="https://www.silveroaks.co.in/campus/wadakpally-hyderabad" class="hover:text-white">Wadakpally</a></li>
+          <li><a href="https://www.silveroaks.co.in/campus/bowrampet-hyderabad" class="hover:text-white">Bowrampet</a></li>
+          <li><a href="https://www.silveroaks.co.in/campus/rushikonda-vizag" class="hover:text-white">Rushikonda</a></li>
+          <li><a href="https://www.silveroaks.co.in/campus/kommadi-vizag" class="hover:text-white">Kommadi</a></li>
+          <li><a href="https://www.silveroaks.co.in/campus/mokila-hyderabad" class="hover:text-white">Mokila</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="font-heading text-2xl font-medium">Quick Links</p>
+        <ul class="mt-4 space-y-2 text-sm text-white/80">
+          <li><a href="https://www.silveroaks.co.in/about-us" class="hover:text-white">About us</a></li>
+          <li><a href="https://www.silveroaks.co.in/our-people" class="hover:text-white">Our People</a></li>
+          <li><a href="https://www.silveroaks.co.in/careers" class="hover:text-white">Careers</a></li>
+          <li><a href="https://www.silveroaks.co.in/public-disclosure" class="hover:text-white">Public Disclosure</a></li>
+          <li><a href="privacy-policy.html" class="hover:text-white">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mx-auto mt-14 flex max-w-[90rem] flex-col items-center justify-between gap-3 border-t border-white/20 px-5 py-6 text-xs text-white/70 md:flex-row md:px-10">
+      <p>©Copyright Silver Oaks International School 2025</p>
+      <a href="#top" class="hover:text-white">Back to Top ↑</a>
+    </div>
+  </footer>
+
+
+  <!-- ========== ANNOUNCEMENT POP-UP ==========
+       Opens a moment after the page loads, once per visit, and stays until closed (script part 2d).
+       <dialog> is a built-in HTML pop-up: it handles the dark background and the Esc key for us. -->
+  <dialog id="promo" class="m-auto w-[calc(100%-2.5rem)] max-w-md overflow-visible bg-transparent p-0 backdrop:bg-night/80 md:max-w-lg" aria-labelledby="promo-title">
+    <div class="relative bg-white px-8 py-12 text-center outline-none md:px-12 md:py-14" tabindex="-1" autofocus>
+      <div class="absolute inset-x-0 top-0 h-1 bg-lake"></div>
+      <button type="button" id="promo-close" class="absolute top-3 right-4 text-3xl leading-none font-light text-graphite/60 transition-colors hover:text-graphite" aria-label="Close">×</button>
+
+      <img decoding="async" src="images/logo.svg" alt="Silver Oaks International School, Mokila" class="mx-auto mb-7 h-20 w-auto md:h-24">
+
+      <p id="promo-title" class="font-heading text-2xl font-medium tracking-wide uppercase md:text-3xl">Admission Enquiries</p>
+      <p class="mt-1 font-heading text-7xl leading-[0.9] text-lake uppercase md:text-8xl font-medium">Open Now</p>
+      <p class="mt-4 text-lg font-medium md:text-xl">(PP1 - GRADE 5)</p>
+      <p class="mx-auto mt-7 inline-block rounded-full bg-fog px-4 py-1.5 text-sm font-semibold tracking-wide text-balance uppercase md:text-base">Mokila Campus Opening June 2027</p>
+      <div>
+        <button type="button" id="promo-cta" class="btn mt-8 bg-lake text-white hover:bg-night">Enquire Now <span class="btn-dot bg-white text-lake"><svg class="h-3.5 w-3.5"><use href="#arrow"/></svg></span></button>
+      </div>
+    </div>
+  </dialog>
+
+
+  <!-- ========== PAGE TRANSITION ==========
+       After Submit, a blue circle grows out of the Submit button until it fills the screen,
+       then the thank-you page opens (script part 8). It starts as a circle of size 0, so it's invisible. -->
+  <div id="page-transition" class="pointer-events-none fixed inset-0 z-[60] bg-lake" style="clip-path: circle(0px at 50% 50%)" aria-hidden="true"></div>
+
+
+  <!-- ========== MOBILE BOTTOM BAR (phones only): hidden on the hero, slides up after it ========== -->
+  <div id="mobile-bar" class="invisible fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-2 bg-night p-2 text-sm font-medium text-white md:hidden">
+    <button type="button" data-download="fees" class="rounded-full bg-white/15 py-3">Download Fee Structure</button>
+    <button type="button" data-download="brochure" class="rounded-full bg-lake py-3">Download Mini Brochure</button>
+  </div>
+
+
+  <!-- ========== JAVASCRIPT ==========
+       - GSAP + ScrollTrigger: the hero photo opening, and the numbers counting up
+       - Lenis: smooth scrolling -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // If the visitor's device asks for less motion, we skip the movement (content still shows).
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isPhone = window.matchMedia('(max-width: 767px)').matches;
+
+
+    // ---------- 1. Smooth scrolling (Lenis) ----------
+    // "anchors" makes links like #faq scroll smoothly.
+    const lenis = new Lenis({ lerp: 0.12, anchors: { offset: -40 } });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
+    gsap.ticker.lagSmoothing(0);
+
+    // Re-measure the page once fonts and late pictures have loaded, and when an FAQ opens or closes.
+    // If the page grows after the scroll effects were measured, they sit in the wrong place and the scroll can jump.
+    let refreshTimer;
+    function refreshSoon() {
+      clearTimeout(refreshTimer);
+      refreshTimer = setTimeout(function () { ScrollTrigger.refresh(); lenis.resize(); }, 150);
+    }
+    document.fonts.ready.then(refreshSoon);
+    window.addEventListener('load', refreshSoon);
+    document.querySelectorAll('img').forEach(function (img) {
+      if (!img.complete) img.addEventListener('load', refreshSoon, { once: true });
+    });
+    document.querySelectorAll('details').forEach(function (item) { item.addEventListener('toggle', refreshSoon); });
+
+
+    // ---------- 2. Phones: the bottom bar slides up once the visitor scrolls past the hero ----------
+    const mobileBar = document.getElementById('mobile-bar');
+    gsap.set(mobileBar, { autoAlpha: 0, yPercent: 100 });
+    ScrollTrigger.create({
+      trigger: '#meet',
+      start: 'top bottom',
+      onEnter: function () { gsap.to(mobileBar, { autoAlpha: 1, yPercent: 0, duration: 0.5, ease: 'power3.out' }); },
+      onLeaveBack: function () { gsap.to(mobileBar, { autoAlpha: 0, yPercent: 100, duration: 0.4, ease: 'power3.in' }); }
+    });
+
+
+    // ---------- 2b. Phones: show a "pressed" look while a finger is on a button ----------
+    document.addEventListener('touchstart', function (event) {
+      const button = event.target.closest('button, a');
+      if (button) button.setAttribute('data-pressed', '');
+    }, { passive: true });
+    ['touchend', 'touchcancel', 'touchmove'].forEach(function (type) {
+      document.addEventListener(type, function () {
+        document.querySelectorAll('[data-pressed]').forEach(function (button) { button.removeAttribute('data-pressed'); });
+      }, { passive: true });
+    });
+
+
+    // ---------- 2c. Scroll lock: used while the menu or the pop-up is open ----------
+    function lockScroll() {
+      lenis.stop();
+      document.documentElement.style.overflow = 'hidden';
+    }
+    function unlockScroll() {
+      document.documentElement.style.overflow = '';
+      lenis.start();
+    }
+
+
+    // ---------- 2d. Announcement pop-up: opens 1.5 seconds after the page loads, once per visit ----------
+    const promo = document.getElementById('promo');
+
+    function hasSeenPromo() {
+      try { return sessionStorage.getItem('so-mokila-v3-promo') === 'seen'; } catch (e) { return false; }
+    }
+    function rememberPromo() {
+      try { sessionStorage.setItem('so-mokila-v3-promo', 'seen'); } catch (e) {}
+    }
+
+    function openPromo() {
+      promo.showModal();
+      lockScroll();
+      rememberPromo();
+      if (!reduceMotion) {
+        gsap.fromTo(promo.firstElementChild, { y: 30, opacity: 0, scale: 0.97 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: 'power3.out' });
+      }
+    }
+
+    document.getElementById('promo-close').addEventListener('click', function () { promo.close(); });
+    promo.addEventListener('click', function (event) {
+      if (event.target === promo) promo.close();   // clicking the dark area around the box
+    });
+    promo.addEventListener('close', unlockScroll);
+
+    // "Enquire Now": close the banner, then go to the form and tint it briefly
+    document.getElementById('promo-cta').addEventListener('click', function () {
+      promo.close();
+      unlockScroll();   // release the lock now (the "close" event arrives a moment later)
+      goToForm();
+    });
+
+    if (!hasSeenPromo()) setTimeout(openPromo, 1500);
+
+
+    // ---------- 3. Menu: the navy panel drops down from the top, links slide in one after another ----------
+    const menu = document.getElementById('menu');
+    const menuPanel = document.getElementById('menu-panel');
+
+    function openMenu() {
+      menu.classList.remove('hidden');
+      lockScroll();
+      if (reduceMotion) return;
+      gsap.timeline()
+        .fromTo(menuPanel, { yPercent: -100 }, { yPercent: 0, duration: 0.7, ease: 'power4.out' })
+        .fromTo('[data-menu-item]', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: 'power3.out', stagger: 0.035 }, 0.25);
+    }
+
+    function closeMenu() {
+      unlockScroll();
+      if (reduceMotion) { menu.classList.add('hidden'); return; }
+      gsap.to(menuPanel, { yPercent: -100, duration: 0.5, ease: 'power3.in', onComplete: function () { menu.classList.add('hidden'); } });
+    }
+
+    document.getElementById('menu-open').addEventListener('click', openMenu);
+    document.getElementById('menu-close').addEventListener('click', closeMenu);
+    menu.querySelectorAll('a[href^="#"], [data-download]').forEach(function (item) {
+      item.addEventListener('click', closeMenu);
+    });
+
+
+    // ---------- 4. Walkthrough video ----------
+    // The YouTube player is only loaded when the section comes into view (keeps the page fast).
+    // It plays on its own, muted and looping (browsers only allow autoplay without sound).
+    // The invisible "shield" over the player keeps the mouse wheel scrolling the page (otherwise the
+    // player takes the wheel and the page jumps). Clicking it turns the sound on and steps aside.
+    const VIDEO_URL = 'https://www.youtube-nocookie.com/embed/5CamMlfRDHc?autoplay=1&loop=1&playlist=5CamMlfRDHc&playsinline=1&rel=0';
+    const videoButton = document.getElementById('video-button');
+    const videoBox = document.getElementById('video-box');
+    const videoShield = document.getElementById('video-shield');
+    let player = null;
+    let soundOn = false;
+
+    function loadVideo(withSound) {
+      if (player) return;
+      soundOn = withSound;
+      player = document.createElement('iframe');
+      player.src = VIDEO_URL + (withSound ? '&mute=0' : '&mute=1');
+      player.title = 'SilverOaks International School Mokila, Hyderabad.';
+      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      player.className = 'absolute inset-0 h-full w-full';
+      videoButton.replaceWith(player);
+      showShield();
+    }
+    function showShield() {
+      videoShield.classList.remove('hidden');
+      videoShield.classList.add('flex');
+      document.getElementById('video-sound-label').classList.toggle('hidden', soundOn);
+    }
+    function hideShield() {
+      videoShield.classList.add('hidden');
+      videoShield.classList.remove('flex');
+    }
+
+    videoButton.addEventListener('click', function () { loadVideo(true); });
+    videoShield.addEventListener('click', function () {
+      if (!soundOn) {
+        soundOn = true;
+        player.src = VIDEO_URL + '&mute=0';
+      }
+      hideShield();
+    });
+    videoBox.addEventListener('mouseleave', function () { if (player) showShield(); });
+
+    if (!reduceMotion) {
+      ScrollTrigger.create({ trigger: '#walkthrough-video', start: 'top 70%', once: true, onEnter: function () { loadVideo(false); } });
+    }
+
+
+    // ---------- 5. Hero: the middle photo opens up to the full screen while you scroll ----------
+    // clip-path "inset(top right bottom left)" cuts the photo down to a window; going to 0 shows all of it.
+    // "cut" holds the edges in %; GSAP changes the numbers and we write them into the clip-path.
+    // (The section is 220% of the screen tall and its inside sticks to the top, so nothing jumps.)
+    const cut = isPhone ? { top: 44, side: 5 } : { top: 30, side: 39 };
+    const heroPhoto = document.getElementById('hero-photo');
+    function drawCut() { heroPhoto.style.clipPath = 'inset(' + cut.top + '% ' + cut.side + '% 0% ' + cut.side + '%)'; }
+
+    if (reduceMotion) {
+      gsap.set('#hero-box', { autoAlpha: 1 });       // no movement: show the open photo and the text box straight away
+      gsap.set('#hero-heading', { autoAlpha: 0 });
+    } else {
+      drawCut();
+      gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom bottom', scrub: 0.5 }
+      })
+        .to(cut, { top: 0, side: 0, duration: 1, onUpdate: drawCut }, 0)
+        .to('[data-side]', { xPercent: function (i, el) { return el.dataset.side * 120; }, duration: 1 }, 0)
+        .to('#hero-heading', { yPercent: -60, autoAlpha: 0, duration: 0.4 }, 0)
+        .to('#hero-box', { autoAlpha: 1, duration: 0.2 }, 0.85);
+
+
+      // ---------- 6. Commitment numbers count up when they come into view (once) ----------
+      // The real number is already in the HTML, so it still shows if the script doesn't run.
+      document.querySelectorAll('[data-count]').forEach(function (el) {
+        const target = Number(el.dataset.count);
+        const counter = { value: 0 };
+        gsap.to(counter, {
+          value: target,
+          duration: 1.6,
+          ease: 'power2.out',
+          onStart: function () { el.textContent = '0'; },
+          onUpdate: function () { el.textContent = Math.round(counter.value).toLocaleString('en-US'); },
+          scrollTrigger: { trigger: el, start: 'top 90%', once: true }
+        });
+      });
+    }
+
+
+    // ---------- 7. Sliding strips: repeat the items so each row loops without a gap ----------
+    // Each row gets 4 copies of its items; the animation moves it by half its length, then starts again.
+    document.querySelectorAll('.facility-track, .photo-track, .word-track').forEach(function (track) {
+      const items = Array.from(track.children);
+      for (let i = 0; i < 3; i++) {
+        items.forEach(function (item) {
+          const copy = item.cloneNode(true);
+          copy.setAttribute('aria-hidden', 'true');
+          copy.querySelectorAll('button').forEach(function (b) { b.tabIndex = -1; });
+          track.appendChild(copy);
+        });
+      }
+    });
+
+
+    // ---------- 7b. Curriculum on phones: an endless carousel (same as the approved Mokila page) ----------
+    // One programme fills the frame. Every 4 seconds it slides to the next one, and after the last
+    // comes the first again, always moving forward. The cards follow your finger when dragged.
+    // How the endless loop works: a copy of the last card sits before the first, and a copy of the
+    // first card sits after the last. When we slide onto a copy, we silently jump to the real card.
+    const curriculumTrack = document.getElementById('curriculum-track');
+    const curriculumViewport = document.getElementById('curriculum-viewport');
+    const curriculumCount = document.getElementById('curriculum-count');
+    const realCards = Array.from(curriculumTrack.children);
+    const cardTotal = realCards.length;
+    let currentCard = 0;
+    let carouselPaused = false;
+    let resumeTimer;
+
+    function makeCopy(card) {
+      const copy = card.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      copy.setAttribute('tabindex', '-1');
+      copy.classList.add('md:hidden');          // copies are only used on phones
+      return copy;
+    }
+    curriculumTrack.prepend(makeCopy(realCards[cardTotal - 1]));
+    curriculumTrack.append(makeCopy(realCards[0]));
+
+    function phoneWidth() { return window.innerWidth < 768; }
+
+    // Position 0 is the copy of the last card, so real card n sits at position n + 1
+    function placeTrack(animate) {
+      const target = { xPercent: -100 * (currentCard + 1), x: 0 };
+      if (animate) {
+        gsap.to(curriculumTrack, Object.assign(target, {
+          duration: 0.7,
+          ease: 'power3.inOut',
+          onComplete: function () {
+            // Landed on a copy? Jump to the real card (looks identical, so nobody notices)
+            if (currentCard === cardTotal) currentCard = 0;
+            if (currentCard === -1) currentCard = cardTotal - 1;
+            gsap.set(curriculumTrack, { xPercent: -100 * (currentCard + 1) });
+          }
+        }));
+      } else {
+        gsap.set(curriculumTrack, target);
+      }
+      const shown = (currentCard + cardTotal) % cardTotal;
+      curriculumCount.textContent = (shown + 1) + ' / ' + cardTotal;
+    }
+
+    function showCard(index) {
+      if (!phoneWidth()) return;
+      currentCard = index;
+      placeTrack(true);
+    }
+
+    function pauseCarousel() {
+      carouselPaused = true;
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(function () { carouselPaused = false; }, 8000);
+    }
+
+    // Start position, and reset when the screen size changes (tablets and up show the normal columns)
+    function setupCarousel() {
+      if (phoneWidth()) placeTrack(false);
+      else gsap.set(curriculumTrack, { clearProps: 'transform' });
+    }
+    setupCarousel();
+    window.addEventListener('resize', setupCarousel);
+
+    document.getElementById('curriculum-prev').addEventListener('click', function () { pauseCarousel(); showCard(currentCard - 1); });
+    document.getElementById('curriculum-next').addEventListener('click', function () { pauseCarousel(); showCard(currentCard + 1); });
+
+    // Drag / swipe: the track follows the finger, then moves to the next or previous card
+    let dragStartX = null;
+    let dragDistance = 0;
+    curriculumViewport.addEventListener('pointerdown', function (event) {
+      if (!phoneWidth()) return;
+      dragStartX = event.clientX;
+      dragDistance = 0;
+      pauseCarousel();
+    });
+    window.addEventListener('pointermove', function (event) {
+      if (dragStartX === null) return;
+      dragDistance = event.clientX - dragStartX;
+      gsap.set(curriculumTrack, { x: dragDistance });
+    });
+    window.addEventListener('pointerup', function () {
+      if (dragStartX === null) return;
+      dragStartX = null;
+      if (dragDistance < -50) showCard(currentCard + 1);       // dragged left: next card
+      else if (dragDistance > 50) showCard(currentCard - 1);   // dragged right: previous card
+      else placeTrack(true);                                   // small drag: snap back
+    });
+    // A drag shouldn't count as a tap on the card's button
+    curriculumViewport.addEventListener('click', function (event) {
+      if (Math.abs(dragDistance) > 10) { event.stopPropagation(); event.preventDefault(); }
+    }, true);
+
+    setInterval(function () {
+      if (phoneWidth() && !carouselPaused && !document.hidden && dragStartX === null) showCard(currentCard + 1);
+    }, 4000);
+
+
+    // ---------- 8. The form: download buttons, send to CRM, then the thank-you page ----------
+
+    // Silver Oaks LeadSquared CRM. These fixed fields are copied from silveroaks.co.in/enquiry-form
+    // and are sent along with the details the visitor types in.
+    const CRM_URL = 'https://web-in21.mxradon.com/t/FormTracker.aspx';
+    const CRM_FIXED_FIELDS = {
+      mx_School_Campus: 'Hyderabad - Mokila',
+      Source: 'SO Website',
+      MXHOrgCode: '54281',
+      MXHLandingPageId: '7e69b31b-57d6-11ee-a797-02342baa918a',
+      MXHFormBehaviour: '1',
+      MXHFormDataTransfer: '0',
+      MXHRedirectUrl: 'https://www.silveroaks.co.in/thank-you/',
+      MXHAsc: '5',
+      MXHPageTitle: 'Silver Oaks Enquiry Landing Page 04Sep24',
+      MXHOutputMessagePosition: '1',
+      MXHIsExternallyUsed: '1'
+    };
+
+    // Sends the form's details to the CRM in the background.
+    // "no-cors" = we can't read the CRM's reply, but the details are delivered.
+    // "keepalive" = the request finishes even though we open the thank-you page right after.
+    function sendLead(form) {
+      const data = new FormData(form);
+      data.delete('download');   // the PDF choice is only for this page, not for the CRM
+      for (const key in CRM_FIXED_FIELDS) {
+        data.append(key, CRM_FIXED_FIELDS[key]);
+      }
+      fetch(CRM_URL, { method: 'POST', mode: 'no-cors', body: data, keepalive: true }).catch(function () {});
+    }
+
+    const leadBox = document.getElementById('lead-box');
+    const leadForm = document.getElementById('lead-form');
+
+    // Scroll to the form and tint it light blue briefly so it's clear where to fill in
+    function goToForm() {
+      lenis.scrollTo('#lead-box', { offset: -60, duration: 1.2 });
+      gsap.fromTo(leadBox, { backgroundColor: '#d6e8f5' }, { backgroundColor: '#ffffff', duration: 1.6, delay: 1.1, clearProps: 'backgroundColor' });
+    }
+
+    // Every "Fee Structure" / "Mini Brochure" button takes the visitor to the form and ticks the matching choice.
+    // The PDFs are only handed out on the thank-you page, after the form is submitted.
+    // (Listening on the whole page also covers the copied buttons in the sliding words band.)
+    document.addEventListener('click', function (event) {
+      const button = event.target.closest('[data-download]');
+      if (!button) return;
+      const choice = button.dataset.download;   // "fees" or "brochure"
+      leadForm.querySelector('input[value="' + choice + '"]').checked = true;
+      goToForm();
+    });
+
+    // Small pictures shown inside the Submit button while it works
+    const SPINNER = '<span class="h-5 w-5 animate-spin rounded-full border-2 border-white/40 border-t-white"></span>';
+    const TICK = '<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+    // The browser checks the required fields, the phone pattern and the consent box before "submit" fires.
+    leadForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const submitButton = document.getElementById('lead-submit');
+      submitButton.disabled = true;
+
+      const thankYouPage = 'thank-you.html';
+      sendLead(leadForm);
+
+      if (reduceMotion) {
+        window.location.href = thankYouPage;
+        return;
+      }
+
+      // Where the circle starts: the middle of the Submit button
+      const box = submitButton.getBoundingClientRect();
+      const x = box.left + box.width / 2;
+      const y = box.top + box.height / 2;
+      const transition = document.getElementById('page-transition');
+
+      submitButton.innerHTML = SPINNER;                       // 1. button shows a spinner
+      gsap.timeline({ onComplete: function () { window.location.href = thankYouPage; } })
+        .to({}, { duration: 0.7 })
+        .call(function () { submitButton.innerHTML = TICK; }) // 2. spinner turns into a tick
+        .fromTo(submitButton, { scale: 0.96 }, { scale: 1, duration: 0.3, ease: 'back.out(3)' })
+        .fromTo(transition,                                     // 3. blue circle fills the screen
+          { clipPath: 'circle(0px at ' + x + 'px ' + y + 'px)' },
+          { clipPath: 'circle(150vmax at ' + x + 'px ' + y + 'px)', duration: 0.9, ease: 'power3.inOut' },
+          '+=0.2');
+    });
+
+    // If the visitor comes back with the browser's Back button, the page may be restored
+    // exactly as it was (blue screen). Reset it so the page is usable again.
+    window.addEventListener('pageshow', function (event) {
+      if (!event.persisted) return;
+      gsap.set('#page-transition', { clipPath: 'circle(0px at 50% 50%)' });
+      const submitButton = document.getElementById('lead-submit');
+      submitButton.disabled = false;
+      submitButton.textContent = 'Submit';
+    });
+  </script>
+
+</body>
+</html>

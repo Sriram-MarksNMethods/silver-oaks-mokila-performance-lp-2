@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank You | Silver Oaks International School, Mokila</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="https://cdn.prod.website-files.com/68da2cddb010df995f887130/6926cf8b75893199581be613_Favicon.png">
+
+  <!-- Same font and colours as index.html -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.3"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --color-lake: #0069b4;
+      --color-night: #041c2d;
+      --color-fog: #eef3f7;
+      --color-ink: #303030;
+      --font-heading: "Barlow Condensed", "Arial Narrow", sans-serif;
+      --font-sans: "Barlow", Arial, sans-serif;
+    }
+    body {
+      @apply bg-white font-sans text-ink antialiased;
+    }
+    html {
+      font-size: clamp(16px, calc(8px + 0.55vw), 20px);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ========== PAGE TRANSITION ==========
+       The page opens fully blue, exactly how the form page ended.
+       The script shrinks the blue circle down onto the tick, which then draws itself. -->
+  <div id="page-transition" class="pointer-events-none fixed inset-0 z-50 bg-lake" aria-hidden="true"></div>
+
+
+  <!-- ========== THANK-YOU MESSAGE (no header or footer on this page) ========== -->
+  <!-- Everything fits one screen: sizes and gaps follow the screen height (svh = % of the screen height). -->
+  <div class="fixed inset-x-0 top-0 h-1 bg-lake"></div>
+  <main class="flex min-h-svh flex-col items-center justify-center gap-[2.2svh] px-5 py-[3svh] text-center">
+
+    <img data-reveal src="images/logo.svg" alt="Silver Oaks International School, Mokila" class="h-[clamp(4.5rem,12svh,7.5rem)] w-auto">
+
+    <!-- Tick: the circle and the check mark draw themselves (script) -->
+    <svg id="tick" class="h-[clamp(2.5rem,7svh,5rem)] w-[clamp(2.5rem,7svh,5rem)] text-lake" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+      <circle id="tick-circle" cx="50" cy="50" r="46" stroke="currentColor" stroke-width="3"/>
+      <path id="tick-mark" d="M31 51 L44 64 L70 37" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+
+    <div>
+      <h1 data-reveal class="font-heading text-[clamp(2.2rem,6svh,4.4rem)] leading-none font-medium text-night">Enquiry Successfully Submitted</h1>
+      <p data-reveal class="mx-auto mt-[1.2svh] max-w-md text-[clamp(0.9rem,2.2svh,1.1rem)] leading-relaxed">Thank you for your submission. Your enquiry form has been successfully submitted!</p>
+    </div>
+
+    <!-- The two downloads, side by side -->
+    <div class="grid w-full max-w-md grid-cols-2 gap-3 md:max-w-xl md:gap-6">
+      <a data-reveal href="files/silver-oaks-mokila-mini-brochure.pdf" download class="group flex flex-col items-center bg-fog p-2 pb-3 md:p-3 md:pb-4">
+        <img src="images/brochure-cover.jpg" alt="Mini brochure cover" class="aspect-[3/4] h-[clamp(7rem,22svh,16rem)] w-auto object-cover object-top shadow-md transition-transform duration-500 group-hover:-translate-y-1">
+        <span class="mt-[1.6svh] flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-lake px-2 text-[12px] font-medium text-white transition-colors group-hover:bg-night md:text-sm">Download Mini Brochure</span>
+      </a>
+      <a data-reveal href="files/silver-oaks-mokila-fee-structure.pdf" download class="group flex flex-col items-center bg-night p-2 pb-3 md:p-3 md:pb-4">
+        <img src="images/fee-structure-cover.jpg" alt="Fee structure cover" class="aspect-[3/4] h-[clamp(7rem,22svh,16rem)] w-auto object-cover object-top shadow-md transition-transform duration-500 group-hover:-translate-y-1">
+        <span class="mt-[1.6svh] flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-white px-2 text-[12px] font-medium text-night transition-colors group-hover:bg-lake group-hover:text-white md:text-sm">Download Fee Structure</span>
+      </a>
+    </div>
+
+    <a id="back-link" data-reveal href="index.html" class="inline-flex items-center gap-2 rounded-full border border-lake px-5 py-2.5 text-sm font-medium text-lake transition-colors hover:bg-lake hover:text-white">
+      ← Back to Silver Oaks Mokila
+    </a>
+  </main>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <script>
+    // ---------- 1. Opening animation ----------
+    const transition = document.getElementById('page-transition');
+    const tick = document.getElementById('tick');
+    const circle = document.getElementById('tick-circle');
+    const mark = document.getElementById('tick-mark');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reduceMotion) {
+      transition.style.display = 'none';
+    } else {
+      // The middle of the tick, and the tick's radius: the blue circle shrinks to exactly this
+      const box = tick.getBoundingClientRect();
+      const x = box.left + box.width / 2;
+      const y = box.top + box.height / 2;
+      const r = box.width / 2;
+
+      // Hide the lines of the tick so they can be "drawn"
+      [circle, mark].forEach(function (line) {
+        const length = line.getTotalLength();
+        gsap.set(line, { strokeDasharray: length, strokeDashoffset: length });
+      });
+      gsap.set('[data-reveal]', { opacity: 0, y: 24 });
+
+      gsap.timeline({ delay: 0.15 })
+        .fromTo(transition,                                    // blue screen shrinks onto the tick
+          { clipPath: 'circle(150vmax at ' + x + 'px ' + y + 'px)' },
+          { clipPath: 'circle(' + r + 'px at ' + x + 'px ' + y + 'px)', duration: 1, ease: 'power3.inOut' })
+        .set(circle, { strokeDashoffset: 0 })                  // the tick's ring takes over from the blue dot
+        .to(transition, { opacity: 0, duration: 0.35 })
+        .to(mark, { strokeDashoffset: 0, duration: 0.45, ease: 'power2.out' }, '-=0.15')
+        .to('[data-reveal]', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.08 }, '-=0.4');
+    }
+
+
+    // ---------- 2. Back link: a blue circle grows from the link, then the main page opens ----------
+    document.getElementById('back-link').addEventListener('click', function (event) {
+      if (reduceMotion) return;
+      event.preventDefault();
+      const target = this.href;
+      const box = this.getBoundingClientRect();
+      const x = box.left + box.width / 2;
+      const y = box.top + box.height / 2;
+      gsap.timeline({ onComplete: function () { window.location.href = target; } })
+        .set(transition, { opacity: 1, clipPath: 'circle(0px at ' + x + 'px ' + y + 'px)' })
+        .to(transition, { clipPath: 'circle(150vmax at ' + x + 'px ' + y + 'px)', duration: 0.8, ease: 'power3.inOut' });
+    });
+  </script>
+
+</body>
+</html>
