@@ -15,6 +15,13 @@
   <!-- Tailwind CSS v4 (browser build). It reads the classes in this file and creates the CSS. -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.3"></script>
 
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KJ58P3V"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
   <!-- Colours, fonts and the custom animations.
        Each colour becomes a Tailwind class, e.g. --color-lake gives bg-lake, text-lake. -->
   <style type="text/tailwindcss">
@@ -560,18 +567,6 @@
                 <input id="lead-phone" name="Phone" type="tel" maxlength="10" required autocomplete="tel-national" placeholder="10-digit mobile"
                        inputmode="numeric" pattern="[6-9][0-9]{9}" title="Enter a 10-digit mobile number" class="field">
               </div>
-              <div>
-                <label for="lead-dob" class="field-label">Date of Birth (Student) *</label>
-                <!-- type="date" sends the value as YYYY-MM-DD, the format the CRM expects -->
-                <input id="lead-dob" name="mx_Date_of_Birth" type="date" required class="field">
-              </div>
-              <div>
-                <label for="lead-year" class="field-label">Academic Year *</label>
-                <!-- Mokila takes admissions for 2027-2028 only (same as silveroaks.co.in/enquiry-form) -->
-                <select id="lead-year" name="mx_Academic_Year" required class="field">
-                  <option value="2027-2028">2027-2028</option>
-                </select>
-              </div>
               <div class="sm:col-span-2">
                 <label for="lead-grade" class="field-label">Grade *</label>
                 <!-- The values (PP1, Grade1 …) are the ones the CRM uses for Mokila -->
@@ -587,26 +582,6 @@
                 </select>
               </div>
 
-              <!-- Which PDF they want. The buttons on the page pick this for the visitor. Not sent to the CRM. -->
-              <fieldset class="sm:col-span-2">
-                <legend class="field-label">I’m interested in *</legend>
-                <div class="mt-2 grid gap-3 min-[360px]:grid-cols-2">
-                  <label class="flex cursor-pointer items-center gap-3 rounded-full border border-graphite/20 px-4 py-2.5 text-sm font-medium transition-colors hover:border-graphite/40 has-checked:border-lake has-checked:bg-lake has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-lake/40">
-                    <input type="radio" name="download" value="fees" class="peer sr-only" checked>
-                    <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-graphite/30 text-transparent transition-colors peer-checked:border-white peer-checked:bg-white peer-checked:text-lake">
-                      <svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.5l2.2 2.2L9.5 3.8"/></svg>
-                    </span>
-                    Fee Structure
-                  </label>
-                  <label class="flex cursor-pointer items-center gap-3 rounded-full border border-graphite/20 px-4 py-2.5 text-sm font-medium transition-colors hover:border-graphite/40 has-checked:border-lake has-checked:bg-lake has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-lake/40">
-                    <input type="radio" name="download" value="brochure" class="peer sr-only">
-                    <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-graphite/30 text-transparent transition-colors peer-checked:border-white peer-checked:bg-white peer-checked:text-lake">
-                      <svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.5l2.2 2.2L9.5 3.8"/></svg>
-                    </span>
-                    Mini Brochure
-                  </label>
-                </div>
-              </fieldset>
 
               <!-- Consent: must be ticked before the form can be sent -->
               <label class="flex cursor-pointer items-start gap-3 text-sm leading-relaxed sm:col-span-2">
@@ -1090,7 +1065,8 @@
     const CRM_URL = 'https://web-in21.mxradon.com/t/FormTracker.aspx';
     const CRM_FIXED_FIELDS = {
       mx_School_Campus: 'Hyderabad - Mokila',
-      Source: 'SO Website',
+      Source: 'mandm',
+      mx_Academic_Year: '2027-2028',   // not asked in the form; Mokila only takes 2027-2028
       MXHOrgCode: '54281',
       MXHLandingPageId: '7e69b31b-57d6-11ee-a797-02342baa918a',
       MXHFormBehaviour: '1',
@@ -1107,7 +1083,6 @@
     // "keepalive" = the request finishes even though we open the thank-you page right after.
     function sendLead(form) {
       const data = new FormData(form);
-      data.delete('download');   // the PDF choice is only for this page, not for the CRM
       for (const key in CRM_FIXED_FIELDS) {
         data.append(key, CRM_FIXED_FIELDS[key]);
       }
@@ -1123,14 +1098,12 @@
       gsap.fromTo(leadBox, { backgroundColor: '#d6e8f5' }, { backgroundColor: '#ffffff', duration: 1.6, delay: 1.1, clearProps: 'backgroundColor' });
     }
 
-    // Every "Fee Structure" / "Mini Brochure" button takes the visitor to the form and ticks the matching choice.
+    // Every "Fee Structure" / "Mini Brochure" button takes the visitor to the form.
     // The PDFs are only handed out on the thank-you page, after the form is submitted.
     // (Listening on the whole page also covers the copied buttons in the sliding words band.)
     document.addEventListener('click', function (event) {
       const button = event.target.closest('[data-download]');
       if (!button) return;
-      const choice = button.dataset.download;   // "fees" or "brochure"
-      leadForm.querySelector('input[value="' + choice + '"]').checked = true;
       goToForm();
     });
 
@@ -1181,5 +1154,11 @@
     });
   </script>
 
+  <!--LeadSquared Tracking Code Start-->
+  <script type="text/javascript" src="https://web-in21.mxradon.com/t/Tracker.js"></script>
+  <script type="text/javascript">
+    pidTracker('54281');
+  </script>
+  <!--LeadSquared Tracking Code End-->
 </body>
 </html>
